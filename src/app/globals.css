@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+:root {
+  /* Netflix-inspired color palette */
+  --netflix-black: #000000;
+  --netflix-dark: #141414;
+  --netflix-gray: #2f2f2f;
+  --netflix-light-gray: #b3b3b3;
+  --netflix-white: #ffffff;
+  --netflix-red: #e50914;
+  --netflix-red-hover: #f40612;
+  
+  /* Background and foreground */
+  --background: var(--netflix-black);
+  --foreground: var(--netflix-white);
+  
+  /* Card backgrounds */
+  --card-background: var(--netflix-dark);
+  --card-hover: var(--netflix-gray);
+  
+  /* Text colors */
+  --text-primary: var(--netflix-white);
+  --text-secondary: var(--netflix-light-gray);
+  --text-muted: #808080;
+  
+  /* Accent colors */
+  --accent: var(--netflix-red);
+  --accent-hover: var(--netflix-red-hover);
+  
+  /* Border colors */
+  --border: var(--netflix-gray);
+  --border-light: #404040;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card-background);
+  --color-card-foreground: var(--text-primary);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--netflix-white);
+  --color-secondary: var(--netflix-gray);
+  --color-secondary-foreground: var(--text-secondary);
+  --color-muted: var(--netflix-gray);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--netflix-white);
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: var(--netflix-white);
+  --color-border: var(--border);
+  --color-input: var(--netflix-gray);
+  --color-ring: var(--accent);
+  --radius: 0.5rem;
+}
+
+/* Dark theme variant */
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling for Netflix-like appearance */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--netflix-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--netflix-gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--netflix-light-gray);
+}
+
+/* Custom animations for Netflix-style interactions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+/* Utility classes for animations */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(
+    90deg,
+    var(--netflix-dark) 0%,
+    var(--netflix-gray) 50%,
+    var(--netflix-dark) 100%
+  );
+  background-size: 200px 100%;
+}
+
+/* Netflix-style hover effects */
+.netflix-card-hover {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.netflix-card-hover:hover {
+  transform: scale(1.05);
+  z-index: 10;
+}
+
+/* Video player controls styling */
+.video-controls {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    transparent 100%
+  );
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+/* Custom focus styles */
+.focus-visible:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--netflix-dark) 25%,
+    var(--netflix-gray) 50%,
+    var(--netflix-dark) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Text selection */
+::selection {
+  background: var(--accent);
+  color: var(--netflix-white);
+}
+
+/* Hide default button styles */
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Input styling */
+input, textarea, select {
+  font-family: inherit;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove default margins and paddings */
+* {
+  box-sizing: border-box;
+}
+
+/* Netflix-style gradient overlays */
+.gradient-overlay-bottom {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+.gradient-overlay-top {
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+.gradient-overlay-left {
+  background: linear-gradient(
+    to left,
+    transparent 0%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+/* Hero banner text shadow */
+.hero-text-shadow {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Content row fade edges */
+.content-row-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+  );
+}
